@@ -11,7 +11,7 @@ Rebuild Prepity in a fresh repository and launch AB-731 to paying individuals in
 What ships at launch:
 
 - **Content engine v1:** scripts that turn the 11 January 2027 AB-731 guide into about 300 cited, checked questions, plus a small review screen for you.
-- **User product v1:** a mobile-first web app with sign-up, a 20-minute diagnostic, practice, 45-minute mocks, explanations, a readiness score and a study plan.
+- **User product v1:** one Expo app, live on the web at launch (iOS and Android builds come from the same code), with sign-up, a 20-minute diagnostic, practice, 45-minute mocks, explanations, a readiness score and a study plan.
 - **Learning data v1:** every answer logged, mastery per objective, and real exam results collected from day one.
 - **Payments v1:** Stripe Checkout and an entitlements table.
 - **Marketing v1:** a landing page, the free diagnostic as the front door, and two pages you approve: "What changed in AB-731" and "AB-730 or AB-731?".
@@ -19,7 +19,7 @@ What ships at launch:
 Five rules hold the whole build together:
 
 1. **The engine runs as scripts first.** It is a command-line tool you run, not a web service, until the second exam proves the steps.
-2. **One back end for web and mobile.** Every feature is an API that a future native app can call; no business logic lives only in web pages.
+2. **One app and one API for every platform.** A single Expo app serves the web, iOS and Android, and every feature goes through `/api/v1`. Tech choices and their reasons live in `docs/tech.md`.
 3. **Nothing reaches learners unchecked.** Two AI models check each question, and you approve every one before it goes live.
 4. **Measure from the first user.** Answer logs, analytics and real exam results are part of v1, not an add-on.
 5. **AI agents write the code; you own the specs and reviews.** Codex, on your ChatGPT plan, builds everything and reviews its own work first. Claude Code, on the Pro plan, gives every change its final review. Nothing merges without passing checks, both reviews and your sign-off.
@@ -35,13 +35,14 @@ Tick each step as it's done. They run in order, and the week matches the plan fu
 - [ ] Week 1: Import today's AB-731 guide and collect its sources
 - [ ] Week 2: Build question generation, code checks and second-model checks
 - [ ] Week 2: Approve 30 gold questions and tune the prompts against them
+- [ ] Week 3: Design tokens and the starter component kit (button, card, answer option, progress ring, bottom sheet)
 - [ ] Week 3: Sign-in and onboarding (role, industry, exam date)
 - [ ] Week 3: Diagnostic and practice, with every answer logged
 - [ ] Week 3: Admin review screen
 - [ ] Week 4: Mock exams, explanations for every option, readiness score, study plan
 - [ ] Week 5: Rerun the engine on the 11 January guide and update affected questions
 - [ ] Week 5: Stripe Checkout, webhooks, entitlements and the paywall
-- [ ] Week 5: Landing page, the two marketing pages, PostHog, Sentry and the result-request email
+- [ ] Week 5: Marketing site (Next.js) with the landing page and two marketing pages; PostHog, Sentry and the result-request email
 - [ ] Week 6: Beta with 10–20 testers booked for AB-731
 - [ ] Week 6: Approve 200–300 questions and finish the launch checklist
 - [ ] Week 7: Launch AB-731 on Tuesday 26 January
@@ -64,36 +65,36 @@ Archive the old repository read-only; don't delete it. Move the old live site to
 
 ## Tech stack and architecture
 
-One TypeScript monorepo holds the web app, the shared logic, the content engine and, later, the mobile app. Next.js runs on Vercel, and Supabase holds the data, sign-in and source files.
+One TypeScript monorepo holds the Expo app, the marketing site, the API, the shared packages and the content engine. The full list of choices, with reasons, rejected options and when to revisit each, is in `docs/tech.md`.
 
-*Architecture (diagram in the live doc):* The web app (Next.js on Vercel, learner + admin review) and, in Phase 2, the native app (Expo) both call one API (`/api/v1` + `packages/core`: readiness, scoring, sessions, entitlements), which reads and writes Supabase (Postgres with row-level security, Auth, Storage and pgvector). The content engine CLI on your laptop calls the AI models (Claude generates, OpenAI checks) and writes approved questions to Supabase. Stripe sends webhooks to the API; the API sends events, errors and email to PostHog, Sentry and Resend.
-
-Every screen, on web now and in the native app later, goes through one versioned API. The content engine runs on your laptop and writes approved questions straight to Supabase.
+*Architecture:* One Expo app (`apps/app`) serves learners on the web now and on iOS and Android later, plus the admin review screen. A small Next.js site (`apps/site`) holds the landing and SEO pages. Both call one API (`apps/api`, Hono on Vercel, `/api/v1`), which uses `packages/core` and reads and writes Supabase (Postgres with row-level security, Auth, Storage and pgvector). The content engine CLI calls the AI models (Claude generates, OpenAI checks) and writes approved questions to Supabase. Stripe (web) and RevenueCat (app stores, Phase 2) send webhooks to the API; the API sends events, errors and email to PostHog, Sentry and Resend.
 
 | Layer | Choice | Notes |
 | --- | --- | --- |
-| Repository | pnpm + Turborepo monorepo | `apps/web`, `packages/core`, `packages/db`, `engine/`; `apps/mobile` arrives in Phase 2 |
-| Web app | Next.js (App Router), TypeScript, Tailwind, shadcn/ui | Hosted on Vercel, with a preview deploy for every pull request |
-| API | Versioned routes under `/api/v1`, inputs checked with zod | The same endpoints serve web and the future native app |
-| Shared logic | `packages/core` | Readiness maths, scoring, session building and types, all free of web-only code |
-| Database | Supabase Postgres with row-level security | Separate dev and prod projects; migrations live in the repo via the Supabase CLI |
-| Sign-in | Supabase Auth: email magic link and Google | Add Sign in with Apple when the iOS app ships |
-| Source documents | Supabase Storage + pgvector | Vendor pages stored as text chunks with their URLs, for grounding and citations |
-| Question generation | Claude API | Structured JSON output against the question schema; API usage is billed separately from your Claude Pro plan |
-| Question checking | OpenAI API | A second model family catches mistakes the first one makes; API usage is billed separately from your ChatGPT plan |
-| Payments | Stripe Checkout, Billing and webhooks | Webhooks write the `entitlements` table; decide Stripe Tax or a merchant of record before launch |
-| Email | Resend | Magic links, study-plan nudges, result requests |
-| Analytics and errors | PostHog and Sentry | PostHog also gives feature flags for safe rollouts |
-| Mobile (Phase 2) | Expo (React Native) | Reuses `packages/core` and `/api/v1` |
+| Repository | pnpm + Turborepo monorepo | `apps/app`, `apps/site`, `apps/api`, `packages/*`, `engine/` |
+| Learner app | Expo + Expo Router | One codebase for web, iOS and Android; web build hosted on Vercel |
+| Marketing site | Next.js (App Router) + Tailwind | Static, search-friendly pages on Vercel |
+| API | Hono + zod under `/api/v1` | Its own Vercel project; contracts shared through `packages/core` |
+| Styling and components | NativeWind, `packages/tokens`, `packages/ui` | Own component kit for web and native; no shadcn/ui |
+| Animation and feel | Reanimated, Gesture Handler, expo-haptics | Native gestures and haptics; Motion on the site |
+| Data fetching | TanStack Query + `packages/api-client` | Caching, retries and optimistic updates |
+| Database | Supabase Postgres with row-level security | Separate dev and prod projects; migrations via the Supabase CLI |
+| Sign-in | Supabase Auth: email magic link and Google | Sign in with Apple before the iOS release |
+| Question generation and checking | Claude API, OpenAI API | Billed per use, separately from your Claude Pro and ChatGPT plans |
+| AI streaming | Vercel AI SDK | Explanations and coach replies stream on web and native |
+| Payments | Stripe on the web; RevenueCat for app stores in Phase 2 | Both write the `entitlements` table |
+| Email, push, analytics, errors | Resend, expo-notifications, PostHog, Sentry | All have web and React Native support |
+| Native releases (Phase 2) | EAS Build, Submit and Update | Over-the-air fixes without a store review |
 
-### Rules that keep the mobile app cheap later
+### Rules that keep the app feeling great on every platform
 
-- Design for a 360 px wide screen first, then scale up to desktop.
-- Put business logic in `packages/core` and `/api/v1`. Next.js server actions may only call those, never hold logic of their own.
-- Send answers through a small queue that retries, so a dropped mobile connection never loses a response.
-- Make every session resumable: closing the tab mid-drill loses nothing.
-- No hover-only controls; tap targets at least 44 px.
-- Keep colours, type and spacing as design tokens in one shared package, so the Expo app reuses them.
+- Design for a 360 px wide screen first, then scale up.
+- Put business logic in `packages/core` and `/api/v1`; screens only call it.
+- Send answers through a small queue that retries, so a dropped connection never loses a response.
+- Make every session resumable: closing the app mid-drill loses nothing.
+- Answer feedback appears in under 100 ms; skeletons, not spinners; AI text streams word by word.
+- No hover-only controls; tap targets at least 44 px; dark mode from day one.
+- Test text selection, keyboard use and screen-reader labels on the web build, where React Native apps are weakest.
 
 ## Data model v1
 
@@ -192,13 +193,13 @@ The content engine runs through the whole stretch, because your review of questi
 
 1. **14–20 Dec · Foundations.** Archive the old app. Set up the monorepo, `AGENTS.md`, CI, the dev and prod Supabase projects, the Vercel project, and schema v1 with row-level security. Engine: import today's AB-731 guide and collect sources.
 2. **21–27 Dec · Engine (light holiday week).** Generation, code checks and second-model checks on today's guide. Approve 30 gold questions and tune the prompts against them.
-3. **28 Dec–3 Jan · Product core.** Sign-in, onboarding (role, industry, exam date), the diagnostic, practice, answer logging with the retry queue, mastery updates, and your admin review screen.
+3. **28 Dec–3 Jan · Product core.** Design tokens and the starter component kit, then sign-in, onboarding (role, industry, exam date), the diagnostic, practice, answer logging with the retry queue, mastery updates, and your admin review screen.
 4. **4–10 Jan · Learning loop.** 45-minute mocks, explanations for every option, readiness score v1, and the study plan.
-5. **11–17 Jan · New guide, payments, pages.** Import the 11 January guide, compare it with the old one and regenerate affected questions. Add Stripe Checkout, webhooks, entitlements and the paywall. Ship the landing page, the two marketing pages, PostHog, Sentry and the result-request email.
+5. **11–17 Jan · New guide, payments, pages.** Import the 11 January guide, compare it with the old one and regenerate affected questions. Add Stripe Checkout, webhooks, entitlements and the paywall. Ship the Next.js marketing site with the landing page and the two marketing pages, plus PostHog, Sentry and the result-request email.
 6. **18–24 Jan · Beta.** 10–20 testers booked for AB-731. Fix what they find, add the legal pages, work through the launch checklist, and finish reviewing 200–300 questions.
 7. **25–31 Jan · Launch AB-731 on Tuesday 26 January.** Watch the funnel daily. Start AIB-C01: import its guide, collect AWS sources, and reuse the shared leader concepts.
 8. **1–14 Feb · AIB-C01.** Generate, check and review its questions; add the exam picker and the AI Leader Pass in Stripe.
-9. **15 Feb · Launch AIB-C01.** Then Phase 2: coach modes, the Expo app, and Google Generative AI Leader in March–April.
+9. **15 Feb · Launch AIB-C01.** Then Phase 2: coach modes, the iOS and Android store releases of the same Expo app, and Google Generative AI Leader in March–April.
 
 ## Launch checklist
 
@@ -226,6 +227,7 @@ The content engine runs through the whole stretch, because your review of questi
 
 | Risk | Fallback |
 | --- | --- |
+| Agents are less fluent in React Native than in web code | Build the component kit first, keep React Native rules in `AGENTS.md`, and expect more review fixes in weeks 3–4 |
 | Christmas eats a week of the six | Weeks 1–2 carry slack; cut the mock exam to one fixed mock if needed |
 | Your review time becomes the bottleneck | Launch with 200 approved questions, not 300, and keep reviewing after launch |
 | The 11 January guide changes more than expected | Build the pipeline on today's guide, then rerun it on 11 January; the engine was built for this |

@@ -4,39 +4,46 @@ Rules for every coding agent (Codex, Claude Code) working in this repository. Re
 
 ## What Prepity is
 
-An AI-native certification prep app. Launch exam: **Microsoft AB-731 (AI Transformation Leader)**, then **AWS AIB-C01**, then other AI-leader and non-technical business exams. Sold to individuals first; web first, designed mobile-first, native apps later.
+An AI-native certification prep app. Launch exam: **Microsoft AB-731 (AI Transformation Leader)**, then **AWS AIB-C01**, then other AI-leader and non-technical business exams. Sold to individuals first. One Expo app serves the web, iOS and Android: it launches on the web first, and the app-store releases come from the same code.
 
 - Why and what: `docs/strategy.md`
 - How and when: `docs/plan.md`
+- Tech stack and the reasons behind it: `docs/tech.md` — **check it before adding any library or choosing an approach**
 - Progress: `docs/status.md`
 - Decisions log: `docs/decisions.md`
 - Feature specs: `docs/specs/` — **build only what the spec you were given says**
 
-## Stack
+## Stack (summary; full reasons in `docs/tech.md`)
 
 | Layer | Choice |
 | --- | --- |
-| Monorepo | pnpm + Turborepo |
-| Web | Next.js (App Router), TypeScript (strict), Tailwind, shadcn/ui, on Vercel |
-| API | Versioned route handlers under `/api/v1`, inputs validated with zod |
-| Shared logic | `packages/core` (readiness, scoring, sessions, types) — no web-only code |
+| Monorepo | pnpm + Turborepo, TypeScript (strict) everywhere |
+| Learner app | Expo + Expo Router for web, iOS and Android; NativeWind; Reanimated; expo-haptics |
+| Marketing site | Next.js (App Router) + Tailwind, static pages, on Vercel |
+| API | Hono + zod under `/api/v1`, on Vercel; contracts in `packages/core/contracts` |
+| Data fetching | TanStack Query through `packages/api-client` |
+| Shared logic | `packages/core` (readiness, scoring, sessions, answer queue, contracts) — no platform-specific code |
+| Design | `packages/tokens` (colours, type, spacing, motion) and `packages/ui` (component kit) |
 | Database | Supabase Postgres + row-level security; migrations in `supabase/migrations` via the Supabase CLI |
-| Auth | Supabase Auth (email magic link, Google) |
+| Auth | Supabase Auth (email magic link, Google; Apple before the iOS release) |
 | Content engine | Node CLI in `engine/` (Claude API generates, OpenAI API checks) |
-| Payments | Stripe Checkout + webhooks → `entitlements` table |
-| Email / analytics / errors | Resend / PostHog / Sentry |
-| Mobile (Phase 2) | Expo in `apps/mobile`, reusing `packages/core` and `/api/v1` |
+| Payments | Stripe on the web; RevenueCat for app stores (Phase 2); both write the `entitlements` table |
+| Email / push / analytics / errors | Resend / expo-notifications / PostHog / Sentry |
 
 ## Folder map
 
 ```
-apps/web/          Next.js app (learner app + admin review screen)
-apps/mobile/       Expo app (Phase 2, not yet)
-packages/core/     Business logic shared by web and mobile
+apps/app/          Expo app: learners on web, iOS, Android, plus the admin review screen
+apps/site/         Next.js marketing site (landing, exam-change and picker pages)
+apps/api/          Hono API, /api/v1
+packages/core/     Business logic and zod contracts shared by every app
+packages/api-client/  Typed client for /api/v1
+packages/tokens/   Design tokens for app and site
+packages/ui/       Component kit (NativeWind)
 packages/db/       Generated Supabase types and query helpers
 engine/            Content engine CLI and prompts
 supabase/          Migrations, seed data, RLS policies
-docs/              Strategy, plan, status, decisions, specs
+docs/              Strategy, plan, tech, status, decisions, specs
 ```
 
 ## Commands
@@ -45,16 +52,16 @@ Fill these in when the monorepo is scaffolded (Week 1). Always run checks before
 
 ```
 pnpm install
-pnpm dev          # run the web app
+pnpm dev          # run the app (web), site and API
 pnpm typecheck
 pnpm lint
 pnpm test         # Vitest
-pnpm e2e          # Playwright at 390 px width
+pnpm e2e          # Playwright on the app's web build and the site, at 390 px width
 ```
 
 ## Coding rules
 
-1. Business logic lives in `packages/core` or `/api/v1`. Next.js server actions and components only call it.
+1. Business logic lives in `packages/core` or `/api/v1`. Screens and components only call it.
 2. Every API route validates input with zod and returns typed JSON. Version breaking changes (`/api/v2`).
 3. Every table has row-level security on. Learners read and write only their own rows; only the admin role writes content tables.
 4. Readiness and scoring maths must have unit tests in `packages/core`.
@@ -62,13 +69,14 @@ pnpm e2e          # Playwright at 390 px width
 6. Small changes: one spec per branch, pull requests under about 400 changed lines.
 7. Add or update tests with every change.
 
-## Mobile-first rules
+## Mobile-first and feel rules
 
 - Design for a 360 px wide screen first, then scale up.
-- No hover-only controls; tap targets at least 44 px.
+- No hover-only controls; tap targets at least 44 px; primary actions in the bottom third.
 - Answers go through a retrying queue so a dropped connection loses nothing.
 - Every session is resumable.
-- Colours, type and spacing come from shared design tokens.
+- Colours, type, spacing and motion come from `packages/tokens`; components from `packages/ui`.
+- Meet the feel standards in `docs/tech.md`: feedback under 100 ms, skeletons not spinners, streamed AI text, dark mode.
 
 ## Content rules
 

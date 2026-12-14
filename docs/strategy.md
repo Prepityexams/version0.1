@@ -4,7 +4,7 @@ This file is the master copy of the strategy; change it through a pull request. 
 
 Last updated: 14 December 2026
 
-Five systems, one source of truth. The **content engine** turns any official exam guide into cited, versioned questions. The **learning data** system links practice to real exam results; that link is the advantage competitors can't copy (features marked *Moat*). Phase 1 builds the engine, a mobile-first web product and bought-in payments to launch AB-731 on its 11 Jan 2027 guide in late January, sold to individuals first. Phase 2 is first to market on AWS AIB-C01 (GA 15 Feb 2027), adds the AI coaching layer and the native mobile apps. Phase 3 adds other non-technical business exams, teams and automated marketing on the same engine. With no paid expert reviewers yet, quality rests on the founder's review, AI checkers and learner reports.
+Five systems, one source of truth. The **content engine** turns any official exam guide into cited, versioned questions. The **learning data** system links practice to real exam results; that link is the advantage competitors can't copy (features marked *Moat*). Phase 1 builds the engine, one Expo app (live on the web at launch) and bought-in payments to launch AB-731 on its 11 Jan 2027 guide in late January, sold to individuals first. Phase 2 is first to market on AWS AIB-C01 (GA 15 Feb 2027), adds the AI coaching layer and the iOS and Android store releases. Phase 3 adds other non-technical business exams, teams and automated marketing on the same engine. With no paid expert reviewers yet, quality rests on the founder's review, AI checkers and learner reports.
 
 ## 1. How the five systems connect
 
@@ -85,7 +85,7 @@ Features marked **Moat** are the advantage competitors can't easily copy.
 - Study plan counted back from the exam date
 - Exam picker: AB-730 or AB-731?
 - Cheat sheets: which Copilot or Foundry option and licence
-- Mobile-first web design; APIs ready for native apps
+- One Expo app: live on the web at launch, same code for iOS and Android
 
 **Phase 2 · Feb–Apr 2027 (first on AWS AIB-C01 from 15 Feb, then Google Gen AI Leader)**
 
@@ -94,7 +94,7 @@ Features marked **Moat** are the advantage competitors can't easily copy.
 - Session composer: most score gain per minute
 - Planner agent re-plans missed days and nudges
 - Mobile short sessions and spaced repetition
-- Native iOS and Android apps, sharing the same APIs
+- iOS and Android store releases of the same Expo app
 
 **Phase 3 · Mid-2027 on (IAPP AIGP and other non-technical business exams; teams at scale)**
 
@@ -148,4 +148,4 @@ Features marked **Moat** are the advantage competitors can't easily copy.
 - **Is 'all certifications' a launch goal or a year-three goal?** Start with AB-731, then AI leader and other non-technical business exams.
 - **Who pays first: individual leaders or team leads?** Individuals first. The team console stays in Phase 3.
 - **What's the monthly budget for human expert review?** None yet. Founder reviews; AI checkers and learner reports do the rest.
-- **Web only at first, or native mobile apps too?** Web first, designed mobile-first. Native apps follow; mobile drives traction.
+- **Web only at first, or native mobile apps too?** Web first, designed mobile-first. Native apps follow; mobile drives traction. (Later the same day: one Expo app for all three platforms, see `docs/tech.md`.)
