@@ -206,7 +206,8 @@ The content engine runs through the whole stretch, because your review of questi
 - [ ] Every live question approved by you, with a working citation
 - [ ] Terms, privacy policy and a "not affiliated with Microsoft, AWS or Google" note; a lawyer checks the trademark wording
 - [ ] Stripe in live mode, the sales-tax decision made, a refund policy published
-- [ ] Sign-up → diagnostic → payment → practice tested end to end on an iPhone and an Android phone
+- [ ] Sign-up → diagnostic → payment → practice tested end to end in phone browsers on an iPhone and an Android phone
+- [ ] Text selection, keyboard use and screen-reader labels checked on the app's web build
 - [ ] PostHog funnel and Sentry alerts on
 - [ ] Automatic email two days after each learner's exam date asking for their result
 - [ ] 10–20 beta testers who are booked to sit AB-731 have used it for a week
