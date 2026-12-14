@@ -4,6 +4,10 @@ One dated line per decision, newest first. Change a decision by adding a new lin
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-14 | Domain stays registered at Hostinger; its DNS is pointed at Vercel when the new site is live (week 5) | No need to move the registration |
+| 2026-12-14 | Nothing carried over from the old Prepity (no UI, prompts, email list or CSM bank); old repository archived read-only | Founder's audit found nothing worth keeping; AIB-C01 becomes the engine's second-exam test |
+| 2026-12-14 | Own component kit in `packages/ui` on NativeWind; no shadcn/ui | shadcn/ui is web-only and can't render in React Native |
+| 2026-12-14 | One Expo app (`apps/app`) for web, iOS and Android; Next.js only for the marketing site (`apps/site`); Hono API in `apps/api`. Full stack in `docs/tech.md` | Build every screen once; mobile drives traction. Replaces the Next.js web app + later Expo app decision below |
 | 2026-12-14 | Codex builds and does the first review; Claude Code does the final review of every pull request | ChatGPT plan gives Codex the most capacity; a second model family checks everything |
 | 2026-12-14 | Web first, designed mobile-first; native iOS and Android apps follow in Phase 2 | Mobile drives traction, but web ships fastest |
 | 2026-12-14 | No paid expert reviewers yet: founder approves every question, backed by AI checkers and learner reports | No review budget at launch |
