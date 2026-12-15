@@ -6,6 +6,9 @@
     "node": "24.x"
   },
   "scripts": {
+    "dev": "turbo run dev --filter=@prepity/app",
+    "build": "turbo run build",
+    "e2e": "turbo run e2e",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "test": "turbo run test",

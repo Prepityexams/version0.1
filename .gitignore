@@ -1,6 +1,10 @@
 node_modules/
 .next/
 dist/
+/apps/app/dist/
+/apps/app/.expo/
+playwright-report/
+test-results/
 .turbo/
 .vercel/
 coverage/

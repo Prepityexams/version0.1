@@ -62,9 +62,10 @@ pnpm format:check
 pnpm typecheck
 pnpm lint
 pnpm test         # Vitest
+pnpm dev          # Expo app in a browser
+pnpm build        # Expo web export
+pnpm e2e          # Playwright against the web export
 ```
-
-`pnpm e2e` arrives with the Expo app.
 
 ## Coding rules
 

@@ -7,6 +7,17 @@
     "tsconfig.base.json"
   ],
   "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "outputs": ["dist/**"]
+    },
+    "e2e": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
     "typecheck": {},
     "lint": {},
     "test": {},
