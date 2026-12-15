@@ -53,16 +53,18 @@ docs/              Strategy, plan, tech, status, decisions, specs
 
 ## Commands
 
-Fill these in when the monorepo is scaffolded (Week 1). Always run checks before opening a pull request.
+Always run checks before opening a pull request.
 
 ```
-pnpm install
-pnpm dev          # run the app, site and API
+pnpm install --frozen-lockfile
+pnpm format
+pnpm format:check
 pnpm typecheck
 pnpm lint
 pnpm test         # Vitest
-pnpm e2e          # Playwright at 390 px width
 ```
+
+`pnpm e2e` arrives with the Expo app.
 
 ## Coding rules
 

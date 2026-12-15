@@ -1,0 +1,25 @@
+{
+  "name": "prepity",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "format": "turbo run format format:config",
+    "format:check": "turbo run format:check format:config:check",
+    "format:config": "prettier --write \"*.json\" \"pnpm-workspace.yaml\" \".prettierrc.json\" \"eslint.config.mjs\" \".github/workflows/*.yml\" engine/package.json",
+    "format:config:check": "prettier --check \"*.json\" \"pnpm-workspace.yaml\" \".prettierrc.json\" \"eslint.config.mjs\" \".github/workflows/*.yml\" engine/package.json"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.14",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}
