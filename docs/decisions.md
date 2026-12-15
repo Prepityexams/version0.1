@@ -4,6 +4,8 @@ One dated line per decision, newest first. Change a decision by adding a new lin
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-15 | Repository is public; CI runs on GitHub Actions with ESLint, Prettier, Vitest and TypeScript checks | Free CI minutes; no secrets are ever committed |
+| 2026-12-15 | The monorepo is built in two pull requests (foundation + CI, then the Expo app); the Next.js site waits until week 5 | Keeps each pull request reviewable and under about 400 lines |
 | 2026-12-14 | Domain stays registered at Hostinger; its DNS is pointed at Vercel when the new site is live (week 5) | No need to move the registration |
 | 2026-12-14 | Nothing carried over from the old Prepity (no UI, prompts, email list or CSM bank); old repository archived read-only | Founder's audit found nothing worth keeping; AIB-C01 becomes the engine's second-exam test |
 | 2026-12-14 | Own component kit in `packages/ui` on NativeWind; no shadcn/ui | shadcn/ui is web-only and can't render in React Native |
