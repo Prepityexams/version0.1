@@ -1,6 +1,6 @@
 import type { HealthResponse } from "@prepity/core";
 import { Hono } from "hono";
-import { version } from "../package.json";
+import packageJson from "../package.json" with { type: "json" };
 
 const app = new Hono();
 
@@ -8,7 +8,7 @@ app.get("/api/v1/health", (context) => {
   const response = {
     status: "ok",
     service: "api",
-    version,
+    version: packageJson.version,
   } satisfies HealthResponse;
 
   return context.json(response);

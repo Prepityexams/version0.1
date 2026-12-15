@@ -1,6 +1,6 @@
 import { HealthResponse } from "@prepity/core";
 import { expect, it } from "vitest";
-import { version } from "../package.json";
+import packageJson from "../package.json" with { type: "json" };
 import app from "./app";
 
 it("returns a health response with the API package version", async () => {
@@ -11,7 +11,7 @@ it("returns a health response with the API package version", async () => {
   expect(HealthResponse.parse(await response.json())).toEqual({
     status: "ok",
     service: "api",
-    version,
+    version: packageJson.version,
   });
 });
 
