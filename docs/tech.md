@@ -29,6 +29,8 @@ engine/    (content engine CLI)       ──┘                     │
 | --- | --- | --- | --- | --- |
 | Repository | pnpm workspaces + Turborepo | Fast, simple monorepo; well known to agents | Nx (heavier), separate repos | Build times hurt |
 | Learner app | Expo + Expo Router (`apps/app`), one codebase for web, iOS, Android | Mobile is where traction will come from; build each screen once; native navigation, gestures, haptics | Next.js web + separate Expo app (two front ends); Flutter (no shared TypeScript) | Web feel or performance falls short in testing |
+| Expo web support | Expo's own web packages (`react-dom`, `react-native-web`, `@expo/metro-runtime`) and NativeWind's required peers (`tailwindcss`, `react-native-reanimated`, `react-native-safe-area-context`) | Needed for the Expo app to run in a browser and for NativeWind to work | — | — |
+| App identity | Name "Prepity", ID `com.prepity.app` (iOS bundle identifier and Android package) | Built from prepity.com, which we own | — | Before the first store release: check that the store name "Prepity" is free |
 | App web output | Single-page / static export, hosted on Vercel | The logged-in app doesn't need search indexing; avoids depending on Expo's newest server features | Expo server rendering (new) | We need logged-in pages indexed, or faster first load |
 | Marketing site | Next.js App Router (`apps/site`) on Vercel | Best-in-class static and SEO pages; landing, exam-change and comparison pages | Expo static pages | Expo static output matches Next.js for SEO; then fold the site into the app |
 | API | Hono + zod in `apps/api`, deployed to Vercel, versioned under `/api/v1` | Independent of either front end; light; runs on Vercel; typed contracts shared with clients | Next.js route handlers inside the site (couples API to marketing); Expo API routes (new); Supabase Edge Functions for everything | Throughput or cold starts become a problem |
@@ -85,6 +87,8 @@ Record exact versions here when the monorepo is scaffolded (Week 1), and update 
 | Expo SDK | to fill at scaffold |
 | Next.js | to fill in week 5 |
 | NativeWind | to fill at scaffold |
+| Expo Router | to fill at scaffold |
+| Playwright | to fill at scaffold |
 | Hono | 5.0.2 |
 | Supabase JS | to fill when first used |
 | Node.js | 24.22.3 |

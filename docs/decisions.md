@@ -4,6 +4,7 @@ One dated line per decision, newest first. Change a decision by adding a new lin
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-15 | App name "Prepity", app ID `com.prepity.app`; the store name is checked before the Phase 2 release | Built from prepity.com; another app may already use the name "Prepity" in the stores |
 | 2026-12-15 | Repository is public; CI runs on GitHub Actions with ESLint, Prettier, Vitest and TypeScript checks | Free CI minutes; no secrets are ever committed |
 | 2026-12-15 | The monorepo is built in two pull requests (foundation + CI, then the Expo app); the Next.js site waits until week 5 | Keeps each pull request reviewable and under about 400 lines |
 | 2026-12-14 | Domain stays registered at Hostinger; its DNS is pointed at Vercel when the new site is live (week 5) | No need to move the registration |
