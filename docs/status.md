@@ -5,7 +5,7 @@ Tick each item in the pull request that finishes it. Weeks match `docs/plan.md`.
 ## Phase 1: launch AB-731 (target Tuesday 26 January 2027)
 
 - [x] Week 1: Audit the old Prepity and save the domain, email list, UI pieces, prompts and CSM bank
-- [ ] Week 1: Create the monorepo with `AGENTS.md`, `CLAUDE.md` and CI checks
+- [x] Week 1: Create the monorepo with `AGENTS.md`, `CLAUDE.md` and CI checks
 - [ ] Week 1: Create the Supabase dev and prod projects and the Vercel project
 - [ ] Week 1: Write the schema v1 migration with row-level security
 - [ ] Week 1: Import today's AB-731 guide and collect its sources

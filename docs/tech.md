@@ -29,7 +29,7 @@ engine/    (content engine CLI)       ──┘                     │
 | --- | --- | --- | --- | --- |
 | Repository | pnpm workspaces + Turborepo | Fast, simple monorepo; well known to agents | Nx (heavier), separate repos | Build times hurt |
 | Learner app | Expo + Expo Router (`apps/app`), one codebase for web, iOS, Android | Mobile is where traction will come from; build each screen once; native navigation, gestures, haptics | Next.js web + separate Expo app (two front ends); Flutter (no shared TypeScript) | Web feel or performance falls short in testing |
-| Expo web support | Expo's own web packages (`react-dom`, `react-native-web`, `@expo/metro-runtime`) and NativeWind's required peers (`tailwindcss`, `react-native-reanimated`, `react-native-safe-area-context`) | Needed for the Expo app to run in a browser and for NativeWind to work | — | — |
+| Expo setup packages | Web (`react-dom`, `react-native-web`, `@expo/metro-runtime`); Router (`react-native-safe-area-context`, `react-native-screens`, `expo-linking`, `expo-constants`, `expo-status-bar`); styling and animation (`tailwindcss`, `react-native-reanimated`, `react-native-worklets`, `babel-preset-expo`); Android appearance (`expo-system-ui`); TypeScript declarations (`@types/react`) | Supports the Expo web export, routing, NativeWind, and system light and dark modes | — | — |
 | App identity | Name "Prepity", ID `com.prepity.app` (iOS bundle identifier and Android package) | Built from prepity.com, which we own | — | Before the first store release: check that the store name "Prepity" is free |
 | App web output | Single-page / static export, hosted on Vercel | The logged-in app doesn't need search indexing; avoids depending on Expo's newest server features | Expo server rendering (new) | We need logged-in pages indexed, or faster first load |
 | Marketing site | Next.js App Router (`apps/site`) on Vercel | Best-in-class static and SEO pages; landing, exam-change and comparison pages | Expo static pages | Expo static output matches Next.js for SEO; then fold the site into the app |
@@ -60,7 +60,7 @@ engine/    (content engine CLI)       ──┘                     │
 | Lint and format | ESLint (flat config) with typescript-eslint; Prettier for formatting | Standard, well known to agents; catches bug-prone code early | Biome (less mature React Native rules) | — |
 | CI | GitHub Actions: type-check, lint and tests on every pull request and push to `main` | Built into GitHub; free for public repositories | CircleCI, Vercel-only checks | Runs get slow or costly |
 | Unit tests | Vitest for `packages/*` and `apps/api` | Fast, TypeScript-native | Jest | — |
-| End-to-end tests | Playwright on the app's web build and the site, at 390 px width; Maestro for native flows from Phase 2 | Covers the real launch platform now, native later | Detox | — |
+| End-to-end tests | Playwright (`@playwright/test`) on the app's web build and the site, at 390 px width; Maestro for native flows from Phase 2 | Covers the real launch platform now, native later | Detox | — |
 | Builds and releases (native) | EAS Build, EAS Submit, EAS Update for over-the-air fixes | Standard Expo pipeline | Manual Xcode/Gradle builds | — |
 | Hosting | Vercel for `apps/app` (web export), `apps/site` and `apps/api`; Supabase for data | Preview deploy for every pull request | — | Costs or limits bite |
 | Domain and DNS | Domain stays registered at Hostinger; DNS records point to Vercel once the new site is live | No need to move the registration | Transferring the domain | — |
@@ -84,11 +84,27 @@ Record exact versions here when the monorepo is scaffolded (Week 1), and update 
 
 | Package | Version |
 | --- | --- |
-| Expo SDK | to fill at scaffold |
+| Expo SDK | 57.0.34 |
 | Next.js | to fill in week 5 |
-| NativeWind | to fill at scaffold |
-| Expo Router | to fill at scaffold |
-| Playwright | to fill at scaffold |
+| NativeWind | 4.2.7 |
+| Expo Router | 57.0.32 |
+| Playwright | 1.66.0 |
+| @expo/metro-runtime | 57.0.19 |
+| expo-constants | 57.0.25 |
+| expo-linking | 57.0.14 |
+| expo-status-bar | 57.0.1 |
+| expo-system-ui | 57.0.4 |
+| react | 19.2.3 |
+| react-dom | 19.2.3 |
+| react-native | 0.86.3 |
+| react-native-reanimated | 4.5.1 |
+| react-native-safe-area-context | 5.7.0 |
+| react-native-screens | 4.26.0 |
+| react-native-web | 0.21.2 |
+| react-native-worklets | 0.10.1 |
+| @types/react | 19.2.17 |
+| babel-preset-expo | 57.0.17 |
+| tailwindcss | 3.4.19 |
 | Hono | 5.0.2 |
 | Supabase JS | to fill when first used |
 | Node.js | 24.22.3 |
