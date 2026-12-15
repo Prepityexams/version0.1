@@ -1,0 +1,22 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    ".editorconfig",
+    ".prettierrc.json",
+    "eslint.config.mjs",
+    "tsconfig.base.json"
+  ],
+  "tasks": {
+    "typecheck": {},
+    "lint": {},
+    "test": {},
+    "format": {
+      "cache": false
+    },
+    "format:check": {},
+    "//#format:config": {
+      "cache": false
+    },
+    "//#format:config:check": {}
+  }
+}

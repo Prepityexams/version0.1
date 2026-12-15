@@ -85,11 +85,11 @@ Record exact versions here when the monorepo is scaffolded (Week 1), and update 
 | Expo SDK | to fill at scaffold |
 | Next.js | to fill in week 5 |
 | NativeWind | to fill at scaffold |
-| Hono | to fill at scaffold |
+| Hono | 5.0.2 |
 | Supabase JS | to fill when first used |
-| Node.js | to fill at scaffold |
-| pnpm | to fill at scaffold |
-| Turborepo | to fill at scaffold |
-| TypeScript | to fill at scaffold |
-| zod | to fill at scaffold |
-| Vitest | to fill at scaffold |
+| Node.js | 24.22.3 |
+| pnpm | 11.25.0 |
+| Turborepo | 2.11.14 |
+| TypeScript | 6.0.3 |
+| zod | 4.6.7 |
+| Vitest | 5.1.2 |
