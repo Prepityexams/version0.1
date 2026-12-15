@@ -1,1 +1,1 @@
-export { HealthResponse } from "./contracts/health";
+export { HealthResponse } from "./contracts/health.js";
