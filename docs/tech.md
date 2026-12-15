@@ -54,6 +54,9 @@ engine/    (content engine CLI)       ──┘                     │
 | Push notifications | expo-notifications | Study reminders on iOS and Android | OneSignal | — |
 | Analytics and flags | PostHog (web and React Native SDKs) | Funnels, retention, feature flags in one | Mixpanel + separate flags | — |
 | Errors | Sentry (Expo and Next.js SDKs) | Crash and error reports on every platform | — | — |
+| Language and runtime | TypeScript (strict) on Node.js 24 LTS; pnpm pinned through the `packageManager` field | Current long-term-support Node; one pinned pnpm for every machine and CI | Older Node lines, npm or yarn | A new Node LTS is released |
+| Lint and format | ESLint (flat config) with typescript-eslint; Prettier for formatting | Standard, well known to agents; catches bug-prone code early | Biome (less mature React Native rules) | — |
+| CI | GitHub Actions: type-check, lint and tests on every pull request and push to `main` | Built into GitHub; free for public repositories | CircleCI, Vercel-only checks | Runs get slow or costly |
 | Unit tests | Vitest for `packages/*` and `apps/api` | Fast, TypeScript-native | Jest | — |
 | End-to-end tests | Playwright on the app's web build and the site, at 390 px width; Maestro for native flows from Phase 2 | Covers the real launch platform now, native later | Detox | — |
 | Builds and releases (native) | EAS Build, EAS Submit, EAS Update for over-the-air fixes | Standard Expo pipeline | Manual Xcode/Gradle builds | — |
@@ -80,7 +83,13 @@ Record exact versions here when the monorepo is scaffolded (Week 1), and update 
 | Package | Version |
 | --- | --- |
 | Expo SDK | to fill at scaffold |
-| Next.js | to fill at scaffold |
+| Next.js | to fill in week 5 |
 | NativeWind | to fill at scaffold |
 | Hono | to fill at scaffold |
-| Supabase JS | to fill at scaffold |
+| Supabase JS | to fill when first used |
+| Node.js | to fill at scaffold |
+| pnpm | to fill at scaffold |
+| Turborepo | to fill at scaffold |
+| TypeScript | to fill at scaffold |
+| zod | to fill at scaffold |
+| Vitest | to fill at scaffold |
